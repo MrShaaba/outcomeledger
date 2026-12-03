@@ -8,7 +8,7 @@ python3 -m unittest discover -s tests
 python3 server.py
 ```
 
-Open http://localhost:4333. A Rust compiler and Python 3 must already exist on an offline machine. `build.sh` uses `rustc` on PATH, or the existing portfolio toolchain when available. No compiler is downloaded automatically. Binaries must be compiled for the target OS/architecture; the local macOS executable is not a Linux distribution.
+Open http://localhost:4333. A Rust compiler and Python 3 must already exist on an offline machine. `build.sh` uses `rustc` on PATH. No compiler is downloaded automatically. Binaries must be compiled for the target OS/architecture; the local macOS executable is not a Linux distribution.
 
 Load baseline, duplicate, late-receipt and no-success examples. Edit overhead or the JSON ledger, reconcile, inspect cost bars and task outcomes, filter tasks and export a report. Import accepts the input schema, not the wrapper of an exported report: use its `input` member.
 
@@ -21,3 +21,7 @@ Shared overhead is split equally across all declared tasks. Integer remainder mi
 Inputs are bounded to 1,000 tasks / 100,000 input events / 10 MB HTTP payload. Both Python and Rust reject inputs whose overhead plus all submitted event amounts exceeds 9,000,000,000,000,000 microdollars, below JavaScript’s largest exact integer. This conservative bound includes duplicate and deferred receipts, before deduplication or cutoff filtering. Each event and the overhead are individually limited to 1,000,000,000,000 microdollars. Decimal overhead entry accepts at most six places and is converted to integer microdollars before submission. A strict Python schema normalizes records to TSV and invokes the Rust binary without a shell. The process has a 10-second timeout. Unknown task references, invalid IDs, negative/fractional amounts and timestamps without a timezone reject. The Rust core independently validates its input.
 
 This prototype uses invented fixtures only and has not been validated for production use. Future product work includes durable period closing, cost categories, currency handling, streaming import and alternate allocation methods. The current server is loopback-only, single-user, with no database or authentication. Browser state is not persisted.
+
+## License
+
+MIT. See `LICENSE`.
